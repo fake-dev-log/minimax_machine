@@ -10,7 +10,7 @@ function maximizeAB(isAIFirst: boolean, currentState: State[], A: number, B: num
     const aiPlayer = isAIFirst ? 'X' : 'O';
 
     if (winner !== null) {
-        return winner === aiPlayer ? Infinity : -Infinity;
+        return winner === aiPlayer ? 10_000 - depth : -10_000 + depth;
     }
     if (isDraw) {
         return 0;
@@ -45,7 +45,7 @@ function minimizeAB(isAIFirst: boolean, currentState: State[], A: number, B: num
     const aiPlayer = isAIFirst ? 'X' : 'O';
 
     if (winner !== null) {
-        return winner === aiPlayer ? Infinity : -Infinity;
+        return winner === aiPlayer ? 10_000 - depth : -10_000 + depth;
     }
     if (isDraw) {
         return 0;
@@ -76,7 +76,7 @@ function minimizeAB(isAIFirst: boolean, currentState: State[], A: number, B: num
 
 export function minimaxAB(isAIFirst: boolean, currentState: State[]): { bestMove: number, nodesExplored: number } {
     let A = -Infinity;
-    let B = Infinity;
+    const B = Infinity;
     const nodesExplored = { count: 0 };
 
     const emptyIndices = currentState.reduce((acc, val, idx) => val === null ? [...acc, idx] : acc, [] as number[]);

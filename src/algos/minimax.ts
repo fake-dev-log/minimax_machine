@@ -50,7 +50,7 @@ function maximize(isAIFirst: boolean, currentState: State[], depth: number, node
     const aiPlayer = isAIFirst ? 'X' : 'O';
 
     if (winner !== null) {
-        return winner === aiPlayer ? Infinity : -Infinity;
+        return winner === aiPlayer ? 10_000 - depth : -10_000 + depth;
     }
     if (isDraw) {
         return 0;
@@ -83,7 +83,7 @@ function minimize(isAIFirst: boolean, currentState: State[], depth: number, node
     const aiPlayer = isAIFirst ? 'X' : 'O';
 
     if (winner !== null) {
-        return winner === aiPlayer ? Infinity : -Infinity;
+        return winner === aiPlayer ? 10_000 - depth : -10_000 + depth;
     }
     if (isDraw) {
         return 0;
