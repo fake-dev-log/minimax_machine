@@ -25,20 +25,11 @@ export default function Game() {
     const isAITurn = (isXNext && aiPlayer === 'X') || (!isXNext && aiPlayer === 'O');
 
     const playAI = useCallback((squares: State[]) => {
-        let bestMove: number;
-        let nodeCount: number;
+        const resultMiniMax = minimax(isAIFirst, squares);
+        const resultAB = minimaxAB(isAIFirst, squares);
 
-        if (selectedAlgo === 'minimax') {
-            const result = minimax(isAIFirst, squares);
-            bestMove = result.bestMove;
-            nodeCount = result.nodesExplored;
-            setNodesExplored(prev => ({ ...prev, minimax: nodeCount }));
-        } else {
-            const result = minimaxAB(isAIFirst, squares);
-            bestMove = result.bestMove;
-            nodeCount = result.nodesExplored;
-            setNodesExplored(prev => ({ ...prev, alphaBeta: nodeCount }));
-        }
+        const bestMove = selectedAlgo === 'minimax' ? resultMiniMax.bestMove : resultAB.bestMove;
+        setNodesExplored({ minimax: resultMiniMax.nodesExplored, alphaBeta: resultAB.nodesExplored });
 
         const nextSquares = squares.slice();
         nextSquares[bestMove] = aiPlayer;
