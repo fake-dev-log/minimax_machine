@@ -23,6 +23,7 @@ export default function Game() {
     const isDraw = currentSquares.every(Boolean) && !winner;
     const isGameOver = winner !== null || isDraw;
     const isAITurn = (isXNext && aiPlayer === 'X') || (!isXNext && aiPlayer === 'O');
+    const isLatestMove = currentMove === history.length - 1;
 
     const playAI = useCallback((squares: State[]) => {
         const resultMiniMax = minimax(isAIFirst, squares);
@@ -50,7 +51,7 @@ export default function Game() {
     }
 
     useEffect(() => {
-        if (!isGameOver && isAITurn) {
+        if (!isGameOver && isAITurn && isLatestMove) {
             const aiTimeout = setTimeout(() => {
                 const nextSquares = playAI(currentSquares);
                 setHistory([...history.slice(0, currentMove + 1), nextSquares]);
@@ -59,7 +60,7 @@ export default function Game() {
 
             return () => clearTimeout(aiTimeout);
         }
-    }, [isAITurn, currentSquares, currentMove, isGameOver, history, playAI]);
+    }, [isAITurn, currentSquares, currentMove, isGameOver, history, playAI, isLatestMove]);
 
     function jumpTo(nextMove: number) {
         setCurrentMove(nextMove);
